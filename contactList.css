@@ -1,0 +1,125 @@
+      .error-msg {
+          color: #b94a48;
+          font-size: 0.9em;
+          font-weight: bold;
+          margin-left: 22%;
+      }
+
+      @media (max-width: 480px) {
+          .error-msg {
+              margin-left: 0;
+              padding-top: 5px;
+          }
+      }
+
+      #no-contacts-msg {
+        text-align: center;
+        
+        padding-top: 50px; 
+        
+        font-size: 1.5em; 
+        font-weight: bold;
+        color: #9e31c9; 
+              }
+
+      .ui-bar-a,
+      .ui-page-theme-a .ui-bar-inherit,
+      html .ui-bar-a .ui-bar-inherit,
+      html .ui-body-a .ui-bar-inherit,
+      html body .ui-group-theme-a .ui-bar-inherit {
+          color: white;
+          background-color: #9b59b6;
+      }
+
+      .ui-page-theme-a .ui-btn.ui-btn-active,
+      html .ui-bar-a .ui-btn.ui-btn-active,
+      html .ui-body-a .ui-btn.ui-btn-active,
+      html body .ui-group-theme-a .ui-btn.ui-btn-active,
+      html head+body .ui-btn.ui-btn-a.ui-btn-active,
+      .ui-page-theme-a .ui-checkbox-on:after,
+      html .ui-bar-a .ui-checkbox-on:after,
+      html .ui-body-a .ui-checkbox-on:after,
+      html body .ui-group-theme-a .ui-checkbox-on:after,
+      .ui-btn.ui-checkbox-on.ui-btn-a:after,
+      .ui-page-theme-a .ui-flipswitch-active,
+      html .ui-bar-a .ui-flipswitch-active,
+      html .ui-body-a .ui-flipswitch-active,
+      html body .ui-group-theme-a .ui-flipswitch-active,
+      html body .ui-flipswitch.ui-bar-a.ui-flipswitch-active,
+      .ui-page-theme-a .ui-slider-track .ui-btn-active,
+      html .ui-bar-a .ui-slider-track .ui-btn-active,
+      html .ui-body-a .ui-slider-track .ui-btn-active,
+      html body .ui-group-theme-a .ui-slider-track .ui-btn-active,
+      html body div.ui-slider-track.ui-body-a .ui-btn-active {
+          background-color: #9b59b6;
+          border-color: #9b59b6;
+          color: #fff;
+      }
+
+      /* Tapped/Active list item */
+      .ui-listview>.ui-li-has-thumb.ui-btn-active,
+      .ui-listview>.ui-li-static.ui-btn-active {
+          background-color: #cba9dc !important;
+      }
+
+      /* (Buttons themes) */
+      .ui-btn-b {
+          background-color: #9b59b6 !important;
+          color: #ffffff !important;
+          text-shadow: none !important;
+          border-color: #8e44ad !important;
+      }
+
+      .ui-btn-b:hover {
+          background-color: #a569bd !important;
+      }
+
+      .ui-btn-b:active {
+          background-color: #8e44ad !important;
+      }
+
+      #add-btn {
+          background-color: #dfcfe5;
+      }
+
+      #details-page .contact-img {
+          width: 150px;
+          height: 150px;
+          border-radius: 10% !important;
+          margin: 15px auto;
+          object-fit: cover;
+      }
+
+      #contact-list li a {
+          display: flex;
+          align-items: center;
+      }
+
+      #contact-list li {
+          margin-bottom: 10px;
+      }
+
+      /* prevent jQuery Mobile clipping */
+      #contact-list li,
+      #contact-list li a,
+      #contact-list li .ui-btn,
+      #contact-list li .ui-btn-inner,
+      #contact-list .ui-li-thumb {
+          overflow: visible !important;
+          border-radius: 10px;
+      }
+
+      #contact-list .contact-img {
+          position: absolute;
+          left: 10px;
+          top: 50%;
+          transform: translateY(-50%);
+          margin: 0;
+          border-radius: 50% !important;
+          -webkit-border-radius: 50% !important;
+          -moz-border-radius: 50% !important;
+      }
+
+      #contact-list .ui-li-has-thumb .ui-btn-inner a.ui-link-inherit {
+          padding-left: 75px;
+      }

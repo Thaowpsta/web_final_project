@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Phone Book</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="stylesheet"
+      href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css"
+    />
+
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+    <link rel="stylesheet" href="contactList.css">
+
+  </head>
+
+
+  <body>
+    <div data-role="page" id="list-page">
+      <div data-role="header" data-position="fixed">
+        <a
+          href="#form-page"
+          id="add-btn"
+          data-icon="plus"
+          data-iconpos="left"
+          class="ui-btn-left"
+          >Add</a
+        >
+        <h1>Contact List</h1>
+      </div>
+
+      <div data-role="content">
+        <ul
+          id="contact-list"
+          data-role="listview"
+          data-filter="true"
+          data-filter-placeholder="Filter items..."
+        ></ul>
+
+        <div id="no-contacts-msg">
+          <p>No contacts found.</p>
+        </div>
+        
+      </div>
+
+      <div data-role="footer" data-position="fixed">
+        <h4>Contact List</h4>
+      </div>
+    </div>
+
+
+
+    <div data-role="page" id="details-page">
+      <div data-role="header" data-position="fixed">
+        <a
+          href="#list-page"
+          data-rel="back"
+          data-icon="back"
+          data-iconpos="notext"
+          >Back</a
+        >
+        <h1 id="details-header">Contact Name</h1>
+      </div>
+
+      <div data-role="content" id="content-details">
+        <img
+          src="https://placehold.co/100x100/f0f0f0/999?text=Avatar"
+          class="contact-img"
+          alt="Contact Avatar"
+          id="details-img"
+        />
+
+        <p><strong>Phone:</strong> <a href="#" id="details-phone-link"></a></p>
+        <p><strong>Email:</strong> <a href="#" id="details-email-link"></a></p>
+        <p><strong>Gender:</strong> <span id="details-gender"></span></p>
+
+        <div id="controls-details" class="ui-grid-b">
+          <div class="ui-block-a">
+            <a
+              href="#delete-dialog"
+              data-role="button"
+              data-icon="delete"
+              data-theme="b"
+              >Delete</a
+            >
+          </div>
+          <div class="ui-block-b">
+            <a
+              href="#form-page"
+              id="btn-edit"
+              data-role="button"
+              data-icon="edit"
+              data-theme="b"
+              >Edit</a
+            >
+          </div>
+          <div class="ui-block-c">
+            <a
+              href="#"
+              id="btn-call"
+              data-role="button"
+              data-icon="phone"
+              data-theme="b"
+              >Call</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <div data-role="footer" data-position="fixed">
+        <h4>Contact List</h4>
+      </div>
+    </div>
+
+
+
+    <div data-role="page" id="form-page">
+      <div data-role="header" data-position="fixed">
+        <a href="#" data-rel="back" data-icon="back" data-iconpos="notext"
+          >Back</a
+        >
+        <h1 id="form-header">New Contact</h1>
+      </div>
+
+      <div data-role="content">
+        <form id="contact-form">
+          <div data-role="fieldcontain">
+            <label for="form-name">Name:</label>
+            <input type="text" name="name" id="form-name" required />
+
+            <div class="error-msg" id="error-name"></div>
+          </div>
+
+          <div data-role="fieldcontain">
+            <label for="form-phone">Phone:</label>
+            <input
+              type="tel"
+              name="phone"
+              id="form-phone"
+              placeholder="01200000000"
+              required
+            />
+
+            <div class="error-msg" id="error-phone"></div>
+          </div>
+
+          <div data-role="fieldcontain">
+            <label for="form-email">Email:</label>
+            <input type="email" name="email" id="form-email" />
+
+            <div class="error-msg" id="error-email"></div>
+          </div>
+
+          <div data-role="fieldcontain">
+            <fieldset data-role="controlgroup" data-type="horizontal">
+              <legend>Gender:</legend>
+              <input
+                type="radio"
+                name="gender"
+                id="form-gender-female"
+                value="Female"
+              />
+              <label for="form-gender-female">Female</label>
+              <input
+                type="radio"
+                name="gender"
+                id="form-gender-male"
+                value="Male"
+                checked
+              />
+              <label for="form-gender-male">Male</label>
+            </fieldset>
+          </div>
+
+          <div class="ui-grid-a">
+            <div class="ui-block-a">
+              <a
+                href="#"
+                id="save-btn"
+                data-role="button"
+                data-icon="check"
+                data-theme="b"
+                >Save</a
+              >
+            </div>
+            <div class="ui-block-b">
+              <a
+                href="#list-page"
+                data-rel="back"
+                data-role="button"
+                data-icon="delete"
+                >Cancel</a
+              >
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div data-role="footer" data-position="fixed">
+        <h4>Contact List</h4>
+      </div>
+    </div>
+
+
+
+    <div data-role="page" id="delete-dialog" data-dialog="true">
+      <div data-role="header">
+        <h1>Delete Contact</h1>
+      </div>
+
+      <div data-role="content">
+        <p>Are you sure you want to delete this contact?</p>
+        <div class="ui-grid-a">
+          <div class="ui-block-a">
+            <a href="#" data-role="button" data-rel="back">Cancel</a>
+          </div>
+          <div class="ui-block-b">
+            <a
+              href="#"
+              id="btn-confirm-delete"
+              data-role="button"
+              data-theme="b"
+              >Delete</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <script src="contactList.js"></script>
+  </body>
+</html>
